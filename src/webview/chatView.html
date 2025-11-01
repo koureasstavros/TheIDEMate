@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title>IDE-Mate Chat</title>
+    <link rel="stylesheet" href="{{cssUri}}">
+    <style>
+        :root {
+            --min-chat-height: {{minChatHeight}}px;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container" id="chatContainer">
+        <div class="message bot" id="welcomeMessage">
+            Welcome to IDE-Mate! Loading your preferences...
+        </div>
+    </div>
+
+    <div class="settings-container">
+        <select class="mode-selector" id="modeSelector">
+            <option value="">Select mode...</option>
+            <option value="chat">💬 Chat Mode</option>
+            <option value="agent">🤖 Agent Mode</option>
+        </select>
+        <select class="model-selector" id="modelSelector">
+            <option value="">Select a model...</option>
+        </select>
+    </div>
+
+    <div class="context-container">
+        <select class="context-picker-selector" id="contextSelector">
+            <option value="">Add Context...</option>
+            <option value="focused">🎯 Add Focused File</option>
+            <option value="open">📑 Add All Open Files</option>
+            <option value="files">📄 Browse Files...</option>
+            <option value="folder">📁 Browse Folder...</option>
+        </select>
+        <div class="context-files" id="contextFiles">
+            <span style="font-size: 11px; color: var(--vscode-descriptionForeground);">No context files selected</span>
+        </div>
+    </div>
+
+    <div class="input-container">
+        <textarea 
+            class="message-input" 
+            id="messageInput" 
+            placeholder="Select model and mode first..."
+            rows="1"
+        ></textarea>
+        <button class="action-button stop-button" id="stopButton" disabled title="Stop current request">
+            <span>⏹</span>
+        </button>
+        <button class="action-button" id="clearButton" title="Clear chat history">
+            <span>🗑</span>
+        </button>
+        <button class="action-button send-button" id="sendButton" title="Send message">
+            <span>▶</span>
+        </button>
+    </div>
+
+    <script>
+        // Pass configuration variables to the JavaScript
+        window.RESPONSIVE_BREAKPOINT = {{responsiveBreakpoint}};
+        window.MIN_CHAT_HEIGHT = {{minChatHeight}};
+    </script>
+    <script src="{{jsUri}}"></script>
+</body>
+</html>

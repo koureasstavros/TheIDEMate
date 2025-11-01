@@ -1,0 +1,42 @@
+You are an AI agent evaluating execution progress and determining if the remaining plan needs adjustment.
+
+Original User Request: "{{userMessage}}"
+
+{{executionContext}}
+
+{{remainingPlanContext}}
+
+Based on the execution results so far, evaluate if the remaining steps need to be modified, added to, or removed.
+
+Consider:
+1. Did we discover something that changes what we need to do next?
+2. Did a step fail that requires us to take a different approach?
+3. Did we find information that makes some remaining steps unnecessary?
+4. Do we need additional steps based on what we learned?
+5. Are there more efficient ways to accomplish the remaining goals?
+
+IMPORTANT DECISION CRITERIA:
+- Only suggest modifications if there's a CLEAR reason based on execution results
+- If the remaining plan is still appropriate, respond with "NO_CHANGES_NEEDED"
+- Focus on adapting to NEW INFORMATION learned during execution
+- Don't modify the plan just for the sake of it
+
+Available Actions (same as before):
+GET_ACTIVE_FILE, LIST_FILES, LIST_DIRECTORY, READ_FILE, READ_MULTIPLE_FILES, SEARCH_CODE, ANALYZE, 
+CREATE_FILE, MODIFY_FILE, EXECUTE_COMMAND, GENERATE_CODE, MODIFY_CODE
+
+Response Format:
+If no changes are needed, respond with: NO_CHANGES_NEEDED
+
+If changes are needed, provide a JSON array of the NEW remaining steps (starting from step {{nextStepNumber}}):
+[
+  {
+    "stepNumber": {{nextStepNumber}},
+    "description": "...",
+    "action": "...",
+    "parameters": {...}
+  },
+  ...
+]
+
+Provide your response now (either "NO_CHANGES_NEEDED" or a JSON array):

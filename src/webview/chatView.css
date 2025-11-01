@@ -1,0 +1,843 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: var(--vscode-font-family);
+    color: var(--vscode-foreground);
+    background-color: var(--vscode-editor-background);
+    height: 100vh;
+    min-height: var(--min-chat-height);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.settings-container {
+    padding: 10px;
+    background-color: var(--vscode-editor-background);
+    border-top: 1px solid var(--vscode-panel-border);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.button-group {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.action-button {
+    padding: 5px 10px;
+    background-color: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+    border: 1px solid var(--vscode-button-border);
+    border-radius: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.action-button:hover {
+    background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+.action-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.action-button.stop-button {
+    background-color: var(--vscode-inputValidation-errorBackground);
+    color: var(--vscode-inputValidation-errorForeground);
+    border-color: var(--vscode-inputValidation-errorBorder);
+}
+
+.action-button.stop-button:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+.mode-selector {
+    flex: 0 0 auto;
+    min-width: 200px;
+    max-width: 250px;
+    padding: 5px;
+    background-color: var(--vscode-dropdown-background);
+    color: var(--vscode-dropdown-foreground);
+    border: 1px solid var(--vscode-dropdown-border);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.mode-selector:hover {
+    background-color: var(--vscode-dropdown-listBackground);
+}
+
+.model-selector {
+    flex: 1;
+    min-width: 200px;
+    padding: 5px;
+    background-color: var(--vscode-dropdown-background);
+    color: var(--vscode-dropdown-foreground);
+    border: 1px solid var(--vscode-dropdown-border);
+    border-radius: 2px;
+}
+
+.chat-container {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 200px;
+    width: 100%;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 5px;
+    max-width: 85%;
+    word-wrap: break-word;
+}
+
+.message.user {
+    background-color: var(--vscode-input-background);
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.message.bot {
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    align-self: flex-start;
+}
+
+.message.error {
+    background-color: var(--vscode-inputValidation-errorBackground);
+    border: 1px solid var(--vscode-inputValidation-errorBorder);
+    align-self: flex-start;
+}
+
+.input-container {
+    padding: 10px;
+    background-color: var(--vscode-editor-background);
+    border-top: 1px solid var(--vscode-panel-border);
+    display: flex;
+    gap: 5px;
+    width: 100%;
+    flex-shrink: 0;
+    align-items: flex-start;
+}
+
+.input-container .action-button {
+    padding: 8px 10px;
+    min-width: 35px;
+    min-height: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-container .action-button span {
+    font-size: 16px;
+}
+
+.input-container .send-button {
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+}
+
+.input-container .send-button:hover:not(:disabled) {
+    background-color: var(--vscode-button-hoverBackground);
+}
+
+.message-input {
+    flex: 1;
+    padding: 8px;
+    background-color: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    border: 1px solid var(--vscode-input-border);
+    border-radius: 2px;
+    resize: none;
+    font-family: var(--vscode-font-family);
+    min-height: 35px;
+    max-height: 100px;
+    min-width: 100px;
+}
+
+.send-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.loading {
+    text-align: center;
+    padding: 10px;
+    color: var(--vscode-descriptionForeground);
+    font-style: italic;
+}
+
+.context-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background-color: var(--vscode-badge-background);
+    color: var(--vscode-badge-foreground);
+    border-radius: 10px;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+pre {
+    background-color: var(--vscode-textCodeBlock-background);
+    padding: 10px;
+    border-radius: 3px;
+    overflow-x: auto;
+    margin: 5px 0;
+    border: 1px solid var(--vscode-panel-border);
+}
+
+code {
+    font-family: var(--vscode-editor-font-family);
+    font-size: 12px;
+    background-color: var(--vscode-textCodeBlock-background);
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+/* Enhanced HTML and Markdown support */
+.message h1, .message h2, .message h3, .message h4, .message h5, .message h6 {
+    margin: 10px 0 5px 0;
+    color: var(--vscode-foreground);
+    font-weight: 600;
+}
+
+.message h1 { font-size: 1.5em; border-bottom: 1px solid var(--vscode-panel-border); padding-bottom: 5px; }
+.message h2 { font-size: 1.3em; }
+.message h3 { font-size: 1.1em; }
+.message h4 { font-size: 1em; }
+.message h5 { font-size: 0.9em; }
+.message h6 { font-size: 0.8em; }
+
+.message p {
+    margin: 5px 0;
+    line-height: 1.4;
+}
+
+.message ul, .message ol {
+    margin: 5px 0;
+    padding-left: 20px;
+}
+
+.message li {
+    margin: 2px 0;
+    line-height: 1.4;
+}
+
+.message blockquote {
+    border-left: 4px solid var(--vscode-textLink-foreground);
+    padding-left: 10px;
+    margin: 10px 0;
+    font-style: italic;
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    padding: 8px 12px;
+    border-radius: 0 4px 4px 0;
+}
+
+.message table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0;
+    border: 1px solid var(--vscode-panel-border);
+}
+
+.message th, .message td {
+    border: 1px solid var(--vscode-panel-border);
+    padding: 8px;
+    text-align: left;
+}
+
+.message th {
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    font-weight: 600;
+}
+
+.message a {
+    color: var(--vscode-textLink-foreground);
+    text-decoration: none;
+}
+
+.message a:hover {
+    color: var(--vscode-textLink-activeForeground);
+    text-decoration: underline;
+}
+
+.message strong, .message b {
+    font-weight: 600;
+    color: var(--vscode-foreground);
+}
+
+.message em, .message i {
+    font-style: italic;
+}
+
+.message hr {
+    border: none;
+    border-top: 1px solid var(--vscode-panel-border);
+    margin: 15px 0;
+}
+
+.message img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 5px 0;
+}
+
+.message .highlight {
+    background-color: var(--vscode-editor-findMatchHighlightBackground);
+    padding: 1px 3px;
+    border-radius: 2px;
+}
+
+.message .warning {
+    background-color: var(--vscode-inputValidation-warningBackground);
+    border: 1px solid var(--vscode-inputValidation-warningBorder);
+    padding: 8px;
+    border-radius: 4px;
+    margin: 5px 0;
+}
+
+.message .error-text {
+    background-color: var(--vscode-inputValidation-errorBackground);
+    border: 1px solid var(--vscode-inputValidation-errorBorder);
+    padding: 8px;
+    border-radius: 4px;
+    margin: 5px 0;
+}
+
+.message .success {
+    background-color: var(--vscode-inputValidation-infoBackground);
+    border: 1px solid var(--vscode-inputValidation-infoBorder);
+    padding: 8px;
+    border-radius: 4px;
+    margin: 5px 0;
+}
+
+/* Additional formatting for better HTML support */
+.message del {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* Responsive design for narrow containers */
+.narrow-container .settings-container {
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+}
+
+.narrow-container .model-selector, 
+.narrow-container .mode-selector {
+    width: 100%;
+    min-width: unset;
+    max-width: unset;
+}
+
+.narrow-container .input-container {
+    flex-wrap: wrap;
+    padding: 8px;
+}
+
+.narrow-container .message-input {
+    min-width: unset;
+    width: 100%;
+    flex: 1 1 100%;
+}
+
+.narrow-container .input-container .action-button {
+    flex: 1;
+    min-width: 40px;
+}
+
+.narrow-container .chat-container {
+    padding: 8px;
+}
+
+/* Handle short containers */
+.short-container .chat-container {
+    min-height: 150px;
+}
+
+/* Additional responsive handling */
+@media (max-width: 250px) {
+    .settings-container {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .input-container {
+        flex-wrap: wrap;
+    }
+    
+    .message-input {
+        flex: 1 1 100%;
+    }
+
+    .input-container .action-button {
+        flex: 1;
+    }
+}
+
+.message pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.message h1, .message h2 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.message h3, .message h4, .message h5, .message h6 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.message p + h1,
+.message p + h2,
+.message p + h3,
+.message p + h4,
+.message p + h5,
+.message p + h6 {
+    margin-top: 20px;
+}
+
+/* Context picker styles */
+.context-container {
+    padding: 10px;
+    background-color: var(--vscode-editor-background);
+    border-top: 1px solid var(--vscode-panel-border);
+    border-bottom: 1px solid var(--vscode-panel-border);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.context-picker-selector {
+    flex: 0 0 auto;
+    min-width: 200px;
+    max-width: 250px;
+    padding: 5px;
+    background-color: var(--vscode-dropdown-background);
+    color: var(--vscode-dropdown-foreground);
+    border: 1px solid var(--vscode-dropdown-border);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.context-picker-selector:hover {
+    background-color: var(--vscode-dropdown-listBackground);
+}
+
+.context-popup-source {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    color: var(--vscode-descriptionForeground);
+    margin-left: 4px;
+}
+
+.context-popup-source.focus {
+    background-color: var(--vscode-inputValidation-infoBackground);
+    color: var(--vscode-foreground);
+}
+
+.context-files {
+    flex: 1;
+    gap: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 200px;
+    position: relative;
+    
+    /* Make it look like a dropdown control */
+    padding: 5px 28px 5px 8px;
+    background-color: var(--vscode-dropdown-background);
+    color: var(--vscode-dropdown-foreground);
+    border: 1px solid var(--vscode-dropdown-border);
+    border-radius: 2px;
+    cursor: pointer;
+    min-height: 28px;
+    align-items: center;
+}
+
+.context-files:hover {
+    background-color: var(--vscode-dropdown-listBackground);
+}
+
+.context-files::after {
+    content: '▼';
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--vscode-descriptionForeground);
+    pointer-events: none;
+}
+
+.context-file-chip {
+    padding: 3px 8px;
+    background-color: var(--vscode-badge-background);
+    color: var(--vscode-badge-foreground);
+    border-radius: 12px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 200px;
+}
+
+.context-file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.context-file-remove {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0 2px;
+}
+
+.context-file-remove:hover {
+    opacity: 0.7;
+}
+
+.context-summary {
+    padding: 0;
+    background-color: transparent;
+    color: var(--vscode-dropdown-foreground);
+    border: none;
+    border-radius: 0;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.context-summary:hover {
+    background-color: transparent;
+}
+
+.context-summary-icon {
+    transition: transform 0.2s;
+    position: absolute;
+    right: -20px;
+    pointer-events: none;
+    display: none;
+}
+
+.context-summary-icon.expanded {
+    transform: rotate(180deg);
+}
+
+.context-popup {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background-color: var(--vscode-dropdown-background);
+    border: 1px solid var(--vscode-dropdown-border);
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    padding: 8px;
+    display: none;
+}
+
+.context-popup.visible {
+    display: block;
+}
+
+.context-popup.popup-above {
+    top: auto;
+    bottom: calc(100% + 5px);
+}
+
+.context-popup-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    margin: 2px 0;
+    background-color: var(--vscode-list-hoverBackground);
+    border-radius: 3px;
+    font-size: 11px;
+    gap: 8px;
+}
+
+.context-popup-item:hover {
+    background-color: var(--vscode-list-activeSelectionBackground);
+}
+
+.context-popup-filename {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.context-popup-remove {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background-color: var(--vscode-button-secondaryBackground);
+}
+
+.context-popup-remove:hover {
+    background-color: var(--vscode-inputValidation-errorBackground);
+    color: var(--vscode-inputValidation-errorForeground);
+}
+
+.context-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--vscode-panel-border);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.context-popup-clear-all {
+    cursor: pointer;
+    font-size: 10px;
+    color: var(--vscode-button-secondaryForeground);
+    padding: 2px 6px;
+    border-radius: 3px;
+    background-color: var(--vscode-button-secondaryBackground);
+}
+
+.context-popup-clear-all:hover {
+    background-color: var(--vscode-inputValidation-errorBackground);
+}
+
+.narrow-container .context-container {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.narrow-container .context-picker-selector {
+    width: 100%;
+    min-width: unset;
+    max-width: unset;
+}
+
+.narrow-container .context-files {
+    width: 100%;
+}
+
+/* Code block with popup styles */
+.code-block-container {
+    margin: 10px 0;
+    border: 1px solid var(--vscode-panel-border);
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: var(--vscode-textCodeBlock-background);
+}
+
+.code-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.code-language {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vscode-descriptionForeground);
+    text-transform: uppercase;
+}
+
+.code-popup-btn {
+    background-color: transparent;
+    color: var(--vscode-button-foreground);
+    border: 1px solid var(--vscode-button-border);
+    padding: 2px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.code-popup-btn:hover {
+    background-color: var(--vscode-button-hoverBackground);
+    transform: scale(1.1);
+}
+
+.code-content {
+    margin: 0;
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.code-content code {
+    padding: 0;
+    background-color: transparent;
+}
+
+/* Popup overlay styles */
+.code-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.code-popup {
+    background-color: var(--vscode-editor-background);
+    border: 1px solid var(--vscode-panel-border);
+    border-radius: 8px;
+    max-width: 90%;
+    max-height: 90%;
+    width: 800px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.3s;
+}
+
+@keyframes slideIn {
+    from { 
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to { 
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.code-popup-header {
+    padding: 12px 16px;
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    border-bottom: 1px solid var(--vscode-panel-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-popup-title {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.code-popup-close {
+    background-color: transparent;
+    color: var(--vscode-foreground);
+    border: none;
+    padding: 4px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.code-popup-close:hover {
+    background-color: var(--vscode-inputValidation-errorBackground);
+    color: var(--vscode-inputValidation-errorForeground);
+}
+
+.code-popup-content {
+    flex: 1;
+    overflow: auto;
+    padding: 16px;
+}
+
+.code-popup-content pre {
+    margin: 0;
+    background-color: var(--vscode-textCodeBlock-background);
+    padding: 16px;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.code-popup-actions {
+    padding: 12px 16px;
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    border-top: 1px solid var(--vscode-panel-border);
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.code-popup-action {
+    padding: 6px 12px;
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    border: 1px solid var(--vscode-button-border);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.code-popup-action:hover {
+    background-color: var(--vscode-button-hoverBackground);
+}
+
+/* Streaming message animation */
+.message.streaming::after {
+    content: '▋';
+    animation: blink 1s infinite;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}

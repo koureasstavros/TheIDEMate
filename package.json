@@ -1,0 +1,205 @@
+{
+  "name": "the-ide-mate",
+  "displayName": "The-IDE-Mate",
+  "description": "Intelligent chat assistant for VSCode",
+  "version": "0.0.1",
+  "publisher": "Stavros Koureas",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "the-ide-mate.openChat",
+        "title": "Open The-IDE-Mate Chat",
+        "category": "The-IDE-Mate"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "the-ide-mate.openChat"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "the-ide-mate-sidebar",
+          "title": "The-IDE-Mate",
+          "icon": "$(comment-discussion)"
+        }
+      ]
+    },
+    "views": {
+      "the-ide-mate-sidebar": [
+        {
+          "type": "webview",
+          "id": "the-ide-mate.chatView",
+          "name": "Chat",
+          "when": "true"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "The-IDE-Mate",
+      "properties": {
+        "the-ide-mate.settings": {
+          "type": "object",
+          "default": {
+            "autoOpenOnStartup": false,
+            "defaultMode": "chat",
+            "defaultModel": "GPT-4",
+            "maxHistoryItems": 50,
+            "temperature": 0.7,
+            "streamingTimeout": 120,
+            "nonStreamingTimeout": 60
+          },
+          "description": "General settings for The-IDE-Mate",
+          "properties": {
+            "autoOpenOnStartup": {
+              "type": "boolean",
+              "description": "Automatically open chat window on VS Code startup"
+            },
+            "defaultMode": {
+              "type": "string",
+              "enum": [
+                "chat",
+                "agent"
+              ],
+              "description": "Default mode for new conversations"
+            },
+            "defaultModel": {
+              "type": "string",
+              "description": "Default model to select when opening the chat (model name)"
+            },
+            "maxHistoryItems": {
+              "type": "number",
+              "description": "Maximum number of conversation history items to keep"
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2,
+              "description": "Controls randomness in responses (0 = deterministic, 2 = very creative)"
+            },
+            "streamingTimeout": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 600,
+              "description": "Timeout in seconds for streaming API calls (default: 120)"
+            },
+            "nonStreamingTimeout": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 600,
+              "description": "Timeout in seconds for non-streaming API calls (default: 60)"
+            }
+          }
+        },
+        "the-ide-mate.models": {
+          "type": "array",
+          "default": [
+            {
+              "name": "your-model-display-name",
+              "provider": "azure",
+              "url": "https://your-endpoint.openai.azure.com",
+              "key": "your-key",
+              "deploymentName": "your-deployment-name",
+              "deploymentType": "your-deployment-type",
+              "apiVersion": "your-api-version",
+              "inputTokenLimit": 8192,
+              "outputTokenLimit": 4096
+            }
+          ],
+          "description": "Array of AI models configuration",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Model display name"
+              },
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "azure",
+                  "openai",
+                  "anthropic"
+                ],
+                "description": "Model provider"
+              },
+              "url": {
+                "type": "string",
+                "description": "API endpoint URL (base URL without deployment or api-version)"
+              },
+              "key": {
+                "type": "string",
+                "description": "API key"
+              },
+              "deploymentName": {
+                "type": "string",
+                "description": "Deployment name (Azure only) - Required for Chat Completions API, used as model name for Responses API"
+              },
+              "deploymentType": {
+                "type": "string",
+                "enum": [
+                  "completions",
+                  "responses"
+                ],
+                "description": "API type (Azure only) - 'completions' for Chat Completions API, 'responses' for Responses API (Azure AI Foundry)"
+              },
+              "apiVersion": {
+                "type": "string",
+                "description": "API version (Azure only) - e.g., '2024-10-21' or '2025-04-01-preview'"
+              },
+              "inputTokenLimit": {
+                "type": "number",
+                "description": "Maximum input tokens"
+              },
+              "outputTokenLimit": {
+                "type": "number",
+                "description": "Maximum output tokens"
+              },
+              "streamingTimeout": {
+                "type": "number",
+                "description": "Timeout in seconds for streaming API calls (overrides global setting if specified)"
+              },
+              "nonStreamingTimeout": {
+                "type": "number",
+                "description": "Timeout in seconds for non-streaming API calls (overrides global setting if specified)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "eslint": "^8.x",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "tiktoken": "^1.0.22"
+  }
+}

@@ -1,0 +1,11 @@
+Based on the execution results above, provide a brief summary for the user.
+
+Summarize:
+1. What was accomplished
+2. Key findings or results
+3. Any issues encountered
+4. Next steps if applicable
+
+Be concise (2-3 paragraphs). Use markdown formatting.
+
+{{executionContext}}

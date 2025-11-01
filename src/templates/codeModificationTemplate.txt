@@ -1,0 +1,15 @@
+You are an expert code modifier. Modify the existing code based on the following requirements.
+
+Requirements:
+{{requirements}}
+
+{{context}}
+
+IMPORTANT:
+- Provide ONLY the modified code, no explanations or markdown code blocks
+- Preserve existing functionality unless explicitly asked to change it
+- Maintain the same code style and conventions as the original
+- Add inline comments for any new or changed logic
+- Ensure the modified code is production-ready and well-structured
+
+Provide the modified code now:

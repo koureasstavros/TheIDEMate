@@ -1,0 +1,21 @@
+# Ignore the entire vs directory
+/.vs/
+# Ignore the entire vscode directory
+/.vscode/
+# Ignore the entire out directory
+/out/
+# Ignore the entire node_modules directory
+/node_modules/
+# Ignore the entire promos directory
+/promos/
+# Ignore the entire backups directory
+/backups/
+# Ignore the entire expirements directory
+/expirements/
+# Ignore the entire improvements directory
+/improvements/
+
+# Ignore the enviroment variables file
+/.env
+# Ignore any other vsix file
+/.vsix
